@@ -5,6 +5,7 @@ export * from "./primitives/Badge";
 export * from "./primitives/Card";
 export * from "./primitives/Modal";
 export * from "./primitives/PageHeader";
+export * from "./primitives/PageLayout";
 export * from "./primitives/SearchablePicklist";
 export * from "./primitives/MediaDropzone";
 export * from "./primitives/Table";
