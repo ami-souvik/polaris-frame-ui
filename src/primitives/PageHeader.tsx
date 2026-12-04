@@ -4,6 +4,7 @@ import React from "react";
 import { Badge, type BadgeTone } from "./Badge";
 
 export interface PageHeaderProps {
+  icon?: React.ReactNode;
   title: React.ReactNode;
   backLabel?: string;
   onBack?: () => void;
@@ -14,6 +15,7 @@ export interface PageHeaderProps {
 }
 
 export function PageHeader({
+  icon,
   title,
   backLabel = "Back",
   onBack,
@@ -24,7 +26,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <header
-      className={`mb-4 flex items-center justify-between gap-3 ${className}`.trim()}
+      className={`mb-4 flex flex-wrap items-center justify-between gap-3 ${className}`.trim()}
     >
       <div className="flex items-center gap-2.5">
         {onBack ? (
@@ -39,6 +41,11 @@ export function PageHeader({
         ) : null}
         <div>
           <div className="flex items-center gap-2">
+            {icon ? (
+              <span className="inline-flex shrink-0 items-center text-[#303030]">
+                {icon}
+              </span>
+            ) : null}
             <h1 className="m-0 text-lg font-semibold text-[#101010]">
               {title}
             </h1>
@@ -51,7 +58,9 @@ export function PageHeader({
           ) : null}
         </div>
       </div>
-      {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+      {actions ? (
+        <div className="flex flex-wrap items-center gap-2">{actions}</div>
+      ) : null}
     </header>
   );
 }

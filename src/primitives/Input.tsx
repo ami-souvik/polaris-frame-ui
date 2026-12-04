@@ -2,6 +2,19 @@
 
 import React from "react";
 
+export type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement>;
+
+export function Label({ className = "", children, ...rest }: LabelProps) {
+  return (
+    <label
+      className={`inline-flex items-center gap-1.5 text-[13px] font-medium text-[#101010] select-none ${className}`.trim()}
+      {...rest}
+    >
+      {children}
+    </label>
+  );
+}
+
 export interface FieldProps {
   label?: React.ReactNode;
   htmlFor?: string;
@@ -45,7 +58,7 @@ export function Field({
 }
 
 const BASE_CONTROL_CLS =
-  "w-full rounded-lg border bg-white text-[13px] leading-5 text-[#101010] outline-none transition-[border-color,box-shadow] duration-150 focus:border-[#005bd3] focus:shadow-[0_0_0_2px_rgba(0,91,211,0.16)]";
+  "w-full rounded-lg border bg-white text-[13px] leading-5 text-[#101010] placeholder:text-[#8a8a8a] outline-none transition-[border-color,box-shadow] duration-150 focus:border-[#005bd3] focus:shadow-[0_0_0_2px_rgba(0,91,211,0.16)] disabled:cursor-not-allowed disabled:bg-[#f7f7f7] disabled:opacity-60";
 
 export interface InputProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "prefix"> {
@@ -73,7 +86,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ) : null}
           <input
             ref={ref}
-            className="h-[34px] min-w-0 flex-1 border-0 bg-transparent px-2.5 text-[13px] leading-5 text-[#101010] outline-none"
+            className="h-[34px] min-w-0 flex-1 border-0 bg-transparent px-2.5 text-[13px] leading-5 text-[#101010] placeholder:text-[#8a8a8a] outline-none"
             {...rest}
           />
           {suffix ? (
@@ -141,26 +154,60 @@ export interface CheckboxProps
   label?: React.ReactNode;
 }
 
-export function Checkbox({
-  label,
+export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
+  function Checkbox({ label, className = "", id, ...rest }, ref) {
+    return (
+      <label
+        className={`inline-flex cursor-pointer items-center gap-2 ${className}`.trim()}
+        htmlFor={id}
+      >
+        <input
+          ref={ref}
+          id={id}
+          type="checkbox"
+          className="h-[15px] w-[15px] cursor-pointer accent-[#1a1a1a]"
+          {...rest}
+        />
+        {label ? (
+          <span className="text-[13px] text-[#101010]">{label}</span>
+        ) : null}
+      </label>
+    );
+  }
+);
+
+export interface SwitchProps {
+  checked: boolean;
+  onCheckedChange?: (checked: boolean) => void;
+  disabled?: boolean;
+  ariaLabel?: string;
+  className?: string;
+}
+
+export function Switch({
+  checked,
+  onCheckedChange,
+  disabled = false,
+  ariaLabel,
   className = "",
-  id,
-  ...rest
-}: CheckboxProps) {
+}: SwitchProps) {
   return (
-    <label
-      className={`inline-flex cursor-pointer items-center gap-2 ${className}`.trim()}
-      htmlFor={id}
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={ariaLabel}
+      disabled={disabled}
+      onClick={() => onCheckedChange?.(!checked)}
+      className={`relative inline-flex h-5 w-[34px] shrink-0 cursor-pointer items-center rounded-full border-0 p-0.5 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 ${
+        checked ? "bg-[#1a1a1a]" : "bg-[#d1d5db]"
+      } ${className}`.trim()}
     >
-      <input
-        id={id}
-        type="checkbox"
-        className="h-[15px] w-[15px] cursor-pointer accent-[#1a1a1a]"
-        {...rest}
+      <span
+        className={`block h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-150 ${
+          checked ? "translate-x-[14px]" : "translate-x-0"
+        }`}
       />
-      {label ? (
-        <span className="text-[13px] text-[#101010]">{label}</span>
-      ) : null}
-    </label>
+    </button>
   );
 }

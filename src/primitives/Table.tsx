@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Card } from "./Card";
 
 export type TableAlign = "left" | "center" | "right";
 
@@ -220,6 +221,21 @@ export function TableCell({
   );
 }
 
+export function TableCaption({
+  className = "",
+  children,
+  ...rest
+}: React.HTMLAttributes<HTMLTableCaptionElement>) {
+  return (
+    <caption
+      className={`mt-3 text-xs text-[#616161] ${className}`.trim()}
+      {...rest}
+    >
+      {children}
+    </caption>
+  );
+}
+
 export interface TableEmptyProps {
   colSpan: number;
   title?: React.ReactNode;
@@ -245,5 +261,141 @@ export function TableEmpty({
         </div>
       </td>
     </tr>
+  );
+}
+
+export interface EmptyStateProps {
+  icon?: React.ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  action?: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Standalone empty state card matching the Polaris light canvas aesthetic.
+ */
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+  className = "",
+}: EmptyStateProps) {
+  return (
+    <div
+      className={`flex flex-col items-center justify-center rounded-xl border border-dashed border-black/15 bg-[#f7f7f7] px-4 py-14 text-center ${className}`.trim()}
+    >
+      {icon ? (
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#8a8a8a] shadow-sm">
+          {icon}
+        </div>
+      ) : null}
+      <h3 className="m-0 mb-1 text-base font-semibold text-[#101010]">
+        {title}
+      </h3>
+      {description ? (
+        <p className="m-0 mb-5 max-w-sm text-xs leading-5 text-[#616161]">
+          {description}
+        </p>
+      ) : null}
+      {action ? <div className="flex flex-wrap gap-2">{action}</div> : null}
+    </div>
+  );
+}
+
+export interface MobileCardProps {
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  status?: React.ReactNode;
+  details?: { label: string; value: React.ReactNode }[];
+  actions?: React.ReactNode;
+  onClick?: () => void;
+  className?: string;
+  headerIcon?: React.ReactNode;
+}
+
+export function MobileCard({
+  title,
+  subtitle,
+  status,
+  details,
+  actions,
+  onClick,
+  className = "",
+  headerIcon,
+}: MobileCardProps) {
+  return (
+    <Card
+      padded={false}
+      className={`overflow-hidden transition-transform active:scale-[0.98] ${
+        onClick ? "cursor-pointer" : ""
+      } ${className}`.trim()}
+    >
+      <div onClick={onClick}>
+        <div className="flex items-start justify-between border-b border-black/8 p-4">
+          <div className="flex items-center gap-3">
+            {headerIcon ? (
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f2f2f2] text-[#616161]">
+                {headerIcon}
+              </div>
+            ) : null}
+            <div className="space-y-0.5">
+              <div className="font-semibold leading-tight text-[#101010]">
+                {title}
+              </div>
+              {subtitle ? (
+                <div className="text-xs font-medium text-[#616161]">
+                  {subtitle}
+                </div>
+              ) : null}
+            </div>
+          </div>
+          {status}
+        </div>
+
+        {details && details.length > 0 ? (
+          <div className="grid grid-cols-2 gap-x-2 gap-y-4 p-4">
+            {details.map((detail, i) => (
+              <div key={i} className="space-y-1">
+                <div className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#616161]">
+                  {detail.label}
+                </div>
+                <div className="text-[13px] font-semibold text-[#101010]">
+                  {detail.value}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        {actions || onClick ? (
+          <div className="flex items-center justify-between border-t border-black/8 bg-[#f7f7f7] p-3.5">
+            <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
+              {actions}
+            </div>
+            {onClick ? (
+              <div className="flex items-center gap-1 text-xs font-semibold text-[#616161]">
+                View Details →
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    </Card>
+  );
+}
+
+export interface ResponsiveViewProps {
+  desktop: React.ReactNode;
+  mobile: React.ReactNode;
+}
+
+export function ResponsiveView({ desktop, mobile }: ResponsiveViewProps) {
+  return (
+    <div>
+      <div className="hidden md:block">{desktop}</div>
+      <div className="space-y-4 md:hidden">{mobile}</div>
+    </div>
   );
 }
