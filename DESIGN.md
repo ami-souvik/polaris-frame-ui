@@ -4,7 +4,7 @@
 
 It is intentionally split into **two layers** so the system can grow beyond e-commerce into any SaaS, CMS, CRM, or internal tool:
 
-1. **Design System Core (`@polaris-frame/ui`)** — Domain-agnostic UI primitives (`Button`, `Input`, `Textarea`, `Select`, `Checkbox`, `Field`, `Badge`, `Card`, `Modal`, `DeleteConfirmModal`, `SearchablePicklist`, `MediaDropzone`, `PageHeader`, `AdminShell`, `AdminIcons`).
+1. **Design System Core (`@polaris-frame/ui`)** — Domain-agnostic UI primitives (`Button`, `buttonClasses`, `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`, `Label`, `Field`, `Badge`, `StatusBadge`, `StatusPill`, `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardSection`, `Section`, `SectionHeader`, `SectionContent`, `KpiGrid`, `KpiCard`, `Modal`, `DeleteConfirmModal`, `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`, `EmptyState`, `MobileCard`, `ResponsiveView`, `Skeleton`, `TableSkeleton`, `PageSkeleton`, `DetailPageSkeleton`, `QuotationDetailSkeleton`, `Avatar`, `AvatarImage`, `AvatarFallback`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`, `SearchablePicklist`, `MediaDropzone`, `PageHeader`, `PageLayout`, `AdminShell`, `AuthShell`, `AdminIcons`).
 2. **Domain / Commerce Compositions (`@polaris-frame/ui/commerce`)** — Specialized workflows built on top of the core primitives (such as `VariantsSection`). App-specific forms (`ProductForm`, `CollectionForm`) live inside each host application and wire API/database calls into these components.
 
 ---
@@ -51,11 +51,12 @@ In a host Tailwind v4 project, ensure `globals.css` includes `@source "<path-to>
 ## 2. Component Inventory
 
 ### Design System Core (`import { ... } from "@polaris-frame/ui"`)
-- **Inputs & Controls:** `Button`, `Input`, `Textarea`, `Select`, `Checkbox`, `Field`
-- **Feedback & Containers:** `Badge`, `Card`, `CardSection`, `Modal`, `DeleteConfirmModal`
-- **Navigation & Layout:** `AdminShell`, `PageHeader`, `AdminIcons`
+- **Inputs & Controls:** `Button`, `buttonClasses`, `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`, `Label`, `Field`
+- **Feedback, Typography & Containers:** `Badge`, `StatusBadge`, `StatusPill`, `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardSection`, `Section`, `SectionHeader`, `SectionContent`, `KpiGrid`, `KpiCard`, `Avatar`, `AvatarImage`, `AvatarFallback`, `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`, `Skeleton`, `TableSkeleton`, `PageSkeleton`, `DetailPageSkeleton`, `QuotationDetailSkeleton`
+- **Modals & Dialogs:** `Modal`, `DeleteConfirmModal`, `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter`, `DialogTitle`, `DialogDescription`
+- **Navigation & Layout:** `AdminShell`, `AuthShell`, `PageHeader`, `PageLayout`, `AdminIcons`
 - **Interactive Patterns:**
-  - `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCard`, `TableToolbar`, `TableTab`, `TableEmpty` — Composable data table primitives with muted `#fafafa` headers, `tabular-nums` support, filter tabs, and empty state.
+  - `Table`, `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, `TableCaption`, `TableCard`, `TableToolbar`, `TableTab`, `TableEmpty`, `EmptyState`, `MobileCard`, `ResponsiveView` — Composable data table primitives with muted `#fafafa` headers, `tabular-nums` support, filter tabs, mobile cards, and empty states.
   - `SearchablePicklist` — Searchable popover with single/multi select, checkboxes, optional color swatches, removable chip tags, and `+ Add new entry`.
   - `MediaDropzone` — Responsive image grid with primary preview, remove action, and pluggable `onUpload(files)` callback.
 
